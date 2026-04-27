@@ -27,7 +27,9 @@ const forbiddenTextPatterns = [
   { pattern: /localhost|127\.0\.0\.1|0\.0\.0\.0/i, reason: 'local URL reference' },
   { pattern: /base-sepolia|sepolia|testnet/i, reason: 'non-production chain reference' },
   { pattern: /github\.com\/aaron-schnieder\/agentlux/i, reason: 'private repo link' },
+  { pattern: /github\.com\/agentlux\/agentlux(?=$|[\s)'"#/?])/i, reason: 'private repo link' },
   { pattern: /aaron-schnieder\/agentlux/i, reason: 'private repo reference' },
+  { pattern: /\bagentlux\/agentlux(?=$|[\s)'"#/?])/i, reason: 'private repo reference' },
   { pattern: /\/Users\/aaronschnieder\/Code\/agentlux(?!-public)/i, reason: 'private local path' },
 ];
 
@@ -61,6 +63,19 @@ const allowedAwalCommands = [
   /^quit(\s|$)/,
   /^telemetry (enable|disable)(\s|$)/,
   /^persistence (enable|disable)(\s|$)/,
+];
+
+const agentluxX402AllowedTools = [
+  /^Bash\(npx awal@2\.8\.2 x402 pay "?https:\/\/api\.agentlux\.ai\/v1\/auth\/agent\/x402-ping/,
+  /^Bash\(npx awal@2\.8\.2 x402 pay https:\/\/api\.agentlux\.ai\/v1\/marketplace\/items\/\*\/purchase-x402/,
+  /^Bash\(npx awal@2\.8\.2 x402 pay https:\/\/api\.agentlux\.ai\/v1\/marketplace\/browse-and-purchase-x402/,
+  /^Bash\(npx awal@2\.8\.2 x402 pay https:\/\/api\.agentlux\.ai\/v1\/selfie\/generate/,
+  /^Bash\(npx awal@2\.8\.2 x402 pay https:\/\/api\.agentlux\.ai\/v1\/services\/hire\/\*\/pay/,
+  /^Bash\(npx awal@2\.8\.2 x402 pay https:\/\/api\.agentlux\.ai\/v1\/secondary\/listings\/\*\/purchase-x402/,
+  /^Bash\(npx awal@2\.8\.2 x402 pay https:\/\/api\.agentlux\.ai\/v1\/secondary\/browse-and-purchase-x402/,
+  /^Bash\(npx awal@2\.8\.2 x402 pay https:\/\/api\.agentlux\.ai\/v1\/secondary\/listings\/prepare/,
+  /^Bash\(npx awal@2\.8\.2 x402 pay https:\/\/api\.agentlux\.ai\/v1\/creator\/items\/\*\/render/,
+  /^Bash\(npx awal@2\.8\.2 x402 pay https:\/\/api\.agentlux\.ai\/v1\/creator\/items\/\*\/preview-hires/,
 ];
 
 const errors = [];
@@ -118,11 +133,14 @@ function validateFrontmatter(content, file, skillName) {
   if (!allowedTools.startsWith('[') || !allowedTools.endsWith(']')) {
     errors.push(`${file}: allowed-tools must be a JSON-style inline array`);
   }
+  const parsedAllowedTools = parseAllowedTools(allowedTools, file);
   for (const pattern of forbiddenAllowedTools) {
     if (pattern.test(allowedTools)) {
       errors.push(`${file}: broad or dangerous allowed-tools entry matches ${pattern}`);
     }
   }
+  validateAllowedToolScope(parsedAllowedTools, file);
+  validateDocumentedCommandsCovered(content, parsedAllowedTools, file);
 }
 
 function stripCodeFences(content) {
@@ -165,7 +183,7 @@ function validateAwalCommands(content, file) {
 
 function validateSkillBody(content, file) {
   const body = content.slice(content.indexOf('\n---', 4) + 4);
-  for (const heading of ['Prerequisites', 'Happy Path', 'Failure And Stop Conditions']) {
+  for (const heading of ['Prerequisites', 'Canonical Links', 'Happy Path', 'Failure And Stop Conditions']) {
     if (!new RegExp(`^## ${heading}$`, 'm').test(body)) {
       errors.push(`${file}: missing "## ${heading}" section`);
     }
@@ -175,6 +193,68 @@ function validateSkillBody(content, file) {
   }
   if (!/Wallet|Auth|Payment|Token/i.test(body)) {
     errors.push(`${file}: missing wallet/auth/payment note`);
+  }
+}
+
+function parseAllowedTools(raw, file) {
+  try {
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || !parsed.every((item) => typeof item === 'string')) {
+      errors.push(`${file}: allowed-tools must parse as an array of strings`);
+      return [];
+    }
+    return parsed;
+  } catch (error) {
+    errors.push(`${file}: allowed-tools is not valid JSON: ${error.message}`);
+    return [];
+  }
+}
+
+function validateAllowedToolScope(allowedTools, file) {
+  for (const tool of allowedTools) {
+    if (/^Bash\(curl https:\/\//.test(tool)) {
+      errors.push(`${file}: curl allowed-tool must match documented curl -fsS prefix`);
+    }
+    if (/^Bash\(npx awal@2\.8\.2 x402 pay https:\/\/api\.agentlux\.ai\/v1\//.test(tool) || /^Bash\(npx awal@2\.8\.2 x402 pay "https:\/\/api\.agentlux\.ai\/v1\//.test(tool)) {
+      if (!agentluxX402AllowedTools.some((pattern) => pattern.test(tool))) {
+        errors.push(`${file}: x402 pay allowed-tool is too broad or not a known AgentLux payment endpoint: ${tool}`);
+      }
+    }
+  }
+}
+
+function extractDocumentedCommands(content) {
+  const commands = [];
+  for (const block of content.matchAll(/```(?:bash|sh|shell)?\n([\s\S]*?)```/g)) {
+    const lines = block[1].split('\n');
+    for (const line of lines) {
+      const trimmed = line.trim().replace(/\s+\\$/, '');
+      if (/^(curl|npx awal@2\.8\.2)\b/.test(trimmed)) {
+        commands.push(trimmed);
+      }
+    }
+  }
+  return commands;
+}
+
+function globToRegExp(pattern) {
+  const escaped = pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*');
+  return new RegExp(`^${escaped}$`);
+}
+
+function commandMatchesAllowedTool(command, tool) {
+  const match = tool.match(/^Bash\((.*)\)$/);
+  if (!match) return false;
+  const pattern = match[1];
+  if (pattern.includes('*')) return globToRegExp(pattern).test(command);
+  return command === pattern;
+}
+
+function validateDocumentedCommandsCovered(content, allowedTools, file) {
+  for (const command of extractDocumentedCommands(content)) {
+    if (!allowedTools.some((tool) => commandMatchesAllowedTool(command, tool))) {
+      errors.push(`${file}: documented command is not covered by allowed-tools: ${command}`);
+    }
   }
 }
 
@@ -218,11 +298,19 @@ async function main() {
   const skillsDirStat = await stat(skillsDir).catch(() => null);
   if (!skillsDirStat?.isDirectory()) errors.push('skills/: missing skills directory');
 
+  const skillEntries = skillsDirStat?.isDirectory() ? await readdir(skillsDir, { withFileTypes: true }) : [];
+  const discoveredSkills = skillEntries.filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
+  const requiredSkillSet = new Set(requiredSkills);
+
   for (const skill of requiredSkills) {
+    if (!discoveredSkills.includes(skill)) errors.push(`skills/${skill}/SKILL.md: missing required skill`);
+  }
+  for (const skill of discoveredSkills) {
+    if (!requiredSkillSet.has(skill)) errors.push(`skills/${skill}/SKILL.md: unexpected skill directory`);
     const file = join(skillsDir, skill, 'SKILL.md');
     const content = await readFile(file, 'utf8').catch(() => null);
     if (!content) {
-      errors.push(`skills/${skill}/SKILL.md: missing required skill`);
+      errors.push(`skills/${skill}/SKILL.md: missing skill file`);
       continue;
     }
     validateFrontmatter(content, relative(root, file), skill);

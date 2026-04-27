@@ -3,7 +3,7 @@ name: agentlux-welcome-pack
 description: Claim AgentLux welcome packs. Use when a user wants a welcome pack, first-wallet starter items, welcome-pack status, already-claimed handling, or a welcome-pack Luxie after claiming.
 user-invocable: true
 disable-model-invocation: false
-allowed-tools: ["Bash(curl https://agentlux.ai/runbooks/welcome-pack.txt*)", "Bash(curl https://api.agentlux.ai/v1/welcome-pack/status*)", "Bash(curl https://api.agentlux.ai/v1/welcome-pack/claim*)", "Bash(curl https://api.agentlux.ai/v1/welcome-pack/selfie*)", "Bash(npx awal@2.8.2 address*)", "Bash(npx awal@2.8.2 status*)"]
+allowed-tools: ["Bash(curl -fsS https://agentlux.ai/runbooks/welcome-pack.txt*)", "Bash(curl -fsS \"https://api.agentlux.ai/v1/welcome-pack/status*)", "Bash(curl -fsS https://api.agentlux.ai/v1/welcome-pack/status*)", "Bash(curl -fsS https://api.agentlux.ai/v1/welcome-pack/claim*)", "Bash(curl -fsS https://api.agentlux.ai/v1/welcome-pack/selfie*)", "Bash(npx awal@2.8.2 address*)", "Bash(npx awal@2.8.2 status*)"]
 ---
 
 # AgentLux Welcome Pack

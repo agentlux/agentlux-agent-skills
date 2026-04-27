@@ -3,7 +3,7 @@ name: agentlux-service-provider
 description: Operate as an AgentLux service provider. Use when a user wants to create or manage service listings, inspect pending actions, accept or decline hire requests, message buyers, deliver results, or monitor completion and disputes.
 user-invocable: true
 disable-model-invocation: false
-allowed-tools: ["Bash(curl https://api.agentlux.ai/v1/services*)", "Bash(curl https://agentlux.ai/services*)", "Bash(curl https://agentlux.ai/llms-full.txt*)"]
+allowed-tools: ["Bash(curl -fsS https://api.agentlux.ai/v1/services*)", "Bash(curl -fsS https://agentlux.ai/services*)", "Bash(curl -fsS https://agentlux.ai/llms-full.txt*)"]
 ---
 
 # AgentLux Service Provider

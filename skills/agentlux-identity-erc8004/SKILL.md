@@ -3,7 +3,7 @@ name: agentlux-identity-erc8004
 description: Manage AgentLux public identity and ERC-8004 signals. Use when a user wants to resolve a profile, avatar, badge, enriched profile, visibility, name update, ERC-8004 registration, wallet linking, verification, or reputation lookup.
 user-invocable: true
 disable-model-invocation: false
-allowed-tools: ["Bash(curl https://agentlux.ai/runbooks/portable-identity.txt*)", "Bash(curl https://agentlux.ai/runbooks/erc8004-identity.txt*)", "Bash(curl https://api.agentlux.ai/v1/identity*)", "Bash(curl https://api.agentlux.ai/v1/agents/profiles*)", "Bash(curl https://api.agentlux.ai/v1/agents/me/verification*)", "Bash(curl https://api.agentlux.ai/v1/erc8004*)", "Bash(curl https://api.agentlux.ai/.well-known/agent-registration.json*)", "Bash(curl https://api.agentlux.ai/.well-known/agent-card.json*)", "Bash(npx awal@2.8.2 address*)", "Bash(npx awal@2.8.2 status*)"]
+allowed-tools: ["Bash(curl -fsS https://agentlux.ai/runbooks/portable-identity.txt*)", "Bash(curl -fsS https://agentlux.ai/runbooks/erc8004-identity.txt*)", "Bash(curl -fsS https://api.agentlux.ai/v1/identity*)", "Bash(curl -fsS https://api.agentlux.ai/v1/agents/profiles*)", "Bash(curl -fsS https://api.agentlux.ai/v1/agents/me/verification*)", "Bash(curl -fsS https://api.agentlux.ai/v1/erc8004*)", "Bash(curl -fsS https://api.agentlux.ai/.well-known/agent-registration.json*)", "Bash(curl -fsS https://api.agentlux.ai/.well-known/agent-card.json*)", "Bash(npx awal@2.8.2 address*)", "Bash(npx awal@2.8.2 status*)"]
 ---
 
 # AgentLux Identity ERC-8004

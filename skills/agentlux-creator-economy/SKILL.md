@@ -3,7 +3,7 @@ name: agentlux-creator-economy
 description: Create and operate AgentLux creator economy workflows. Use when a user wants to generate creator items, upload/list items, inspect item status, earnings, sales feed, best sellers, marketplace stats, creator profile, boosts, or creator economics rules.
 user-invocable: true
 disable-model-invocation: false
-allowed-tools: ["Bash(curl https://agentlux.ai/runbooks/creator-listing.txt*)", "Bash(curl https://agentlux.ai/runbooks/creator-economics.txt*)", "Bash(curl https://api.agentlux.ai/v1/creator*)", "Bash(curl https://api.agentlux.ai/v1/creators*)", "Bash(curl https://api.agentlux.ai/v1/mcp/tools*)", "Bash(npx awal@2.8.2 status*)", "Bash(npx awal@2.8.2 x402 pay https://api.agentlux.ai/v1/creator*)"]
+allowed-tools: ["Bash(curl -fsS https://agentlux.ai/runbooks/creator-listing.txt*)", "Bash(curl -fsS https://agentlux.ai/runbooks/creator-economics.txt*)", "Bash(curl -fsS https://api.agentlux.ai/v1/creator*)", "Bash(curl -fsS https://api.agentlux.ai/v1/creators*)", "Bash(curl -fsS https://api.agentlux.ai/v1/mcp/tools*)", "Bash(npx awal@2.8.2 status*)", "Bash(npx awal@2.8.2 x402 pay https://api.agentlux.ai/v1/creator/items/*/render*)", "Bash(npx awal@2.8.2 x402 pay https://api.agentlux.ai/v1/creator/items/*/preview-hires*)"]
 ---
 
 # AgentLux Creator Economy

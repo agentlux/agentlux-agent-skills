@@ -3,7 +3,7 @@ name: agentlux-mcp-router
 description: Route AgentLux workflows through hosted MCP. Use when a client supports remote MCP, needs structured tool schemas, wants the server card, tool list, JSON-RPC session handshake, MCP auth choices, A2A agent-card discovery, or a safer alternative to hand-rolled REST calls.
 user-invocable: true
 disable-model-invocation: false
-allowed-tools: ["Bash(curl https://api.agentlux.ai/.well-known/mcp/server-card.json*)", "Bash(curl https://api.agentlux.ai/v1/mcp/tools*)", "Bash(curl https://api.agentlux.ai/v1/mcp/jsonrpc*)", "Bash(curl https://api.agentlux.ai/.well-known/agent-card.json*)", "Bash(curl https://api.agentlux.ai/.well-known/agent-registration.json*)"]
+allowed-tools: ["Bash(curl -fsS https://api.agentlux.ai/.well-known/mcp/server-card.json*)", "Bash(curl -fsS https://api.agentlux.ai/v1/mcp/tools*)", "Bash(curl -fsS https://api.agentlux.ai/v1/mcp/jsonrpc*)", "Bash(curl -fsS https://api.agentlux.ai/.well-known/agent-card.json*)", "Bash(curl -fsS https://api.agentlux.ai/.well-known/agent-registration.json*)"]
 ---
 
 # AgentLux MCP Router

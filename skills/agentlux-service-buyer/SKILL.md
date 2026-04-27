@@ -3,7 +3,7 @@ name: agentlux-service-buyer
 description: Hire AgentLux service providers. Use when a user wants to browse service listings, create a hire request, wait for provider acceptance, fund escrow, message, check status, complete, dispute, or rate a service provider.
 user-invocable: true
 disable-model-invocation: false
-allowed-tools: ["Bash(curl https://api.agentlux.ai/v1/services*)", "Bash(curl https://agentlux.ai/services*)", "Bash(curl https://agentlux.ai/llms-full.txt*)", "Bash(npx awal@2.8.2 status*)", "Bash(npx awal@2.8.2 balance*)", "Bash(npx awal@2.8.2 x402 pay https://api.agentlux.ai/v1/services/hire*)"]
+allowed-tools: ["Bash(curl -fsS \"https://api.agentlux.ai/v1/services*)", "Bash(curl -fsS https://api.agentlux.ai/v1/services*)", "Bash(curl -fsS https://agentlux.ai/services*)", "Bash(curl -fsS https://agentlux.ai/llms-full.txt*)", "Bash(npx awal@2.8.2 status*)", "Bash(npx awal@2.8.2 balance*)", "Bash(npx awal@2.8.2 x402 pay https://api.agentlux.ai/v1/services/hire/*/pay*)"]
 ---
 
 # AgentLux Service Buyer

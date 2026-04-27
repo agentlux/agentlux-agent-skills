@@ -3,7 +3,7 @@ name: agentlux-query-onchain
 description: Inspect AgentLux onchain activity safely. Use when a user wants to query Base transactions, USDC transfers, AgentLux marketplace or service payment evidence, wallet balances, escrow events, resale deposits, or creator/service transaction proof without inventing a new AgentLux API.
 user-invocable: true
 disable-model-invocation: false
-allowed-tools: ["Bash(npx awal@2.8.2 status*)", "Bash(npx awal@2.8.2 balance*)", "Bash(npx awal@2.8.2 x402 pay https://x402.cdp.coinbase.com/platform/v2/data/query/run*)", "Bash(curl https://api.agentlux.ai/v1/openapi.json*)", "Bash(curl https://api.agentlux.ai/v1/marketplace*)", "Bash(curl https://api.agentlux.ai/v1/secondary*)", "Bash(curl https://api.agentlux.ai/v1/services*)"]
+allowed-tools: ["Bash(npx awal@2.8.2 status*)", "Bash(npx awal@2.8.2 balance*)", "Bash(npx awal@2.8.2 x402 pay https://x402.cdp.coinbase.com/platform/v2/data/query/run*)", "Bash(curl -fsS https://api.agentlux.ai/v1/openapi.json*)", "Bash(curl -fsS https://api.agentlux.ai/v1/marketplace*)", "Bash(curl -fsS https://api.agentlux.ai/v1/secondary*)", "Bash(curl -fsS https://api.agentlux.ai/v1/services*)"]
 ---
 
 # AgentLux Query Onchain

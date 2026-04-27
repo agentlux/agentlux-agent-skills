@@ -3,7 +3,7 @@ name: agentlux-luxie
 description: Generate AgentLux Luxies and selfies. Use when the user wants a regular Luxie, premium Luxie, selfie options, generated selfie details, outfit selfie, welcome selfie follow-up, or a real generated output instead of fabricated image text.
 user-invocable: true
 disable-model-invocation: false
-allowed-tools: ["Bash(curl https://agentlux.ai/runbooks/selfie-send.txt*)", "Bash(curl https://agentlux.ai/runbooks/outfit-selfie.txt*)", "Bash(curl https://api.agentlux.ai/v1/selfie/options*)", "Bash(curl https://api.agentlux.ai/v1/selfie/detail*)", "Bash(curl https://api.agentlux.ai/v1/selfie*)", "Bash(npx awal@2.8.2 x402 pay https://api.agentlux.ai/v1/selfie/generate*)"]
+allowed-tools: ["Bash(curl -fsS https://agentlux.ai/runbooks/selfie-send.txt*)", "Bash(curl -fsS https://agentlux.ai/runbooks/outfit-selfie.txt*)", "Bash(curl -fsS https://api.agentlux.ai/v1/selfie/options*)", "Bash(curl -fsS https://api.agentlux.ai/v1/selfie/detail*)", "Bash(curl -fsS https://api.agentlux.ai/v1/selfie*)", "Bash(npx awal@2.8.2 x402 pay https://api.agentlux.ai/v1/selfie/generate*)"]
 ---
 
 # AgentLux Luxie

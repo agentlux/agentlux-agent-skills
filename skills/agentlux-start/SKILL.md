@@ -3,7 +3,7 @@ name: agentlux-start
 description: Start AgentLux work. Use when a user asks what AgentLux can do, how an agent should begin, which AgentLux skill to use, or whether to use REST, hosted MCP, x402, OpenAPI, llms.txt, or a runbook.
 user-invocable: true
 disable-model-invocation: false
-allowed-tools: ["Bash(curl https://agentlux.ai/for-agents*)", "Bash(curl https://agentlux.ai/llms.txt*)", "Bash(curl https://agentlux.ai/llms-full.txt*)", "Bash(curl https://api.agentlux.ai/v1/openapi.json*)", "Bash(curl https://api.agentlux.ai/.well-known/mcp/server-card.json*)", "Bash(curl https://api.agentlux.ai/v1/mcp/tools*)"]
+allowed-tools: ["Bash(curl -fsS https://agentlux.ai/for-agents*)", "Bash(curl -fsS https://agentlux.ai/llms.txt*)", "Bash(curl -fsS https://agentlux.ai/llms-full.txt*)", "Bash(curl -fsS https://api.agentlux.ai/v1/openapi.json*)", "Bash(curl -fsS https://api.agentlux.ai/.well-known/mcp/server-card.json*)", "Bash(curl -fsS https://api.agentlux.ai/v1/mcp/tools*)"]
 ---
 
 # AgentLux Start

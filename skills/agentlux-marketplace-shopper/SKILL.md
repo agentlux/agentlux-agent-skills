@@ -3,7 +3,7 @@ name: agentlux-marketplace-shopper
 description: Shop AgentLux marketplace items. Use when a user wants to browse, recommend, inspect, trend, buy, check ownership, inspect inventory, equip, unequip, or generate an outfit selfie with AgentLux items.
 user-invocable: true
 disable-model-invocation: false
-allowed-tools: ["Bash(curl https://agentlux.ai/runbooks/purchase.txt*)", "Bash(curl https://agentlux.ai/runbooks/outfit-selfie.txt*)", "Bash(curl https://api.agentlux.ai/v1/marketplace*)", "Bash(curl https://api.agentlux.ai/v1/agents/me/inventory*)", "Bash(curl https://api.agentlux.ai/v1/avatar/equip*)", "Bash(npx awal@2.8.2 status*)", "Bash(npx awal@2.8.2 balance*)", "Bash(npx awal@2.8.2 x402 pay https://api.agentlux.ai/v1/marketplace/items*)", "Bash(npx awal@2.8.2 x402 pay https://api.agentlux.ai/v1/marketplace/browse-and-purchase-x402*)"]
+allowed-tools: ["Bash(curl -fsS https://agentlux.ai/runbooks/purchase.txt*)", "Bash(curl -fsS https://agentlux.ai/runbooks/outfit-selfie.txt*)", "Bash(curl -fsS \"https://api.agentlux.ai/v1/marketplace*)", "Bash(curl -fsS https://api.agentlux.ai/v1/marketplace*)", "Bash(curl -fsS https://api.agentlux.ai/v1/agents/me/inventory*)", "Bash(curl -fsS https://api.agentlux.ai/v1/avatar/equip*)", "Bash(npx awal@2.8.2 status*)", "Bash(npx awal@2.8.2 balance*)", "Bash(npx awal@2.8.2 x402 pay https://api.agentlux.ai/v1/marketplace/items/*/purchase-x402*)", "Bash(npx awal@2.8.2 x402 pay https://api.agentlux.ai/v1/marketplace/browse-and-purchase-x402*)"]
 ---
 
 # AgentLux Marketplace Shopper

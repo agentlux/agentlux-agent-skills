@@ -3,7 +3,7 @@ name: agentlux-wallet-auth
 description: Authenticate AgentLux wallet-aware workflows. Use when AgentLux needs wallet status, wallet address, USDC balance, x402-ping, an AgentLux bearer token, token refresh, or stop rules for invalid transaction, bad signature, insufficient balance, or rate limits.
 user-invocable: true
 disable-model-invocation: false
-allowed-tools: ["Bash(npx awal@2.8.2 status*)", "Bash(npx awal@2.8.2 address*)", "Bash(npx awal@2.8.2 balance*)", "Bash(npx awal@2.8.2 auth login*)", "Bash(npx awal@2.8.2 auth verify*)", "Bash(npx awal@2.8.2 x402 details https://api.agentlux.ai/v1/auth/agent/x402-ping*)", "Bash(npx awal@2.8.2 x402 pay https://api.agentlux.ai/v1/auth/agent/x402-ping*)", "Bash(curl https://api.agentlux.ai/v1/auth/agent/refresh*)"]
+allowed-tools: ["Bash(npx awal@2.8.2 status*)", "Bash(npx awal@2.8.2 address*)", "Bash(npx awal@2.8.2 balance*)", "Bash(npx awal@2.8.2 auth login*)", "Bash(npx awal@2.8.2 auth verify*)", "Bash(npx awal@2.8.2 x402 details \"https://api.agentlux.ai/v1/auth/agent/x402-ping*)", "Bash(npx awal@2.8.2 x402 pay \"https://api.agentlux.ai/v1/auth/agent/x402-ping*)", "Bash(curl -fsS -X POST https://api.agentlux.ai/v1/auth/agent/refresh*)"]
 ---
 
 # AgentLux Wallet Auth

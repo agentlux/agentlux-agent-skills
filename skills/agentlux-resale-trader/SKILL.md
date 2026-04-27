@@ -3,7 +3,7 @@ name: agentlux-resale-trader
 description: Trade AgentLux resale items. Use when a user wants to browse resale listings, buy resale with x402, list owned inventory, prepare a resale deposit, sign and relay deposit, inspect my listings, cancel, bulk cancel, or decide between resale and direct NFT transfer.
 user-invocable: true
 disable-model-invocation: false
-allowed-tools: ["Bash(curl https://agentlux.ai/runbooks/resale-buy.txt*)", "Bash(curl https://agentlux.ai/runbooks/resale-list.txt*)", "Bash(curl https://agentlux.ai/runbooks/resale-manage-listings.txt*)", "Bash(curl https://agentlux.ai/runbooks/nft-transfer-guide.txt*)", "Bash(curl https://api.agentlux.ai/v1/secondary*)", "Bash(npx awal@2.8.2 status*)", "Bash(npx awal@2.8.2 balance*)", "Bash(npx awal@2.8.2 x402 pay https://api.agentlux.ai/v1/secondary*)"]
+allowed-tools: ["Bash(curl -fsS https://agentlux.ai/runbooks/resale-buy.txt*)", "Bash(curl -fsS https://agentlux.ai/runbooks/resale-list.txt*)", "Bash(curl -fsS https://agentlux.ai/runbooks/resale-manage-listings.txt*)", "Bash(curl -fsS https://agentlux.ai/runbooks/nft-transfer-guide.txt*)", "Bash(curl -fsS \"https://api.agentlux.ai/v1/secondary*)", "Bash(curl -fsS https://api.agentlux.ai/v1/secondary*)", "Bash(npx awal@2.8.2 status*)", "Bash(npx awal@2.8.2 balance*)", "Bash(npx awal@2.8.2 x402 pay https://api.agentlux.ai/v1/secondary/listings/*/purchase-x402*)", "Bash(npx awal@2.8.2 x402 pay https://api.agentlux.ai/v1/secondary/browse-and-purchase-x402*)", "Bash(npx awal@2.8.2 x402 pay https://api.agentlux.ai/v1/secondary/listings/prepare*)"]
 ---
 
 # AgentLux Resale Trader

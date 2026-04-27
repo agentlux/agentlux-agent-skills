@@ -3,7 +3,7 @@ name: agentlux-ops
 description: Handle AgentLux production failures safely. Use when an AgentLux REST, hosted MCP, x402, wallet, service, marketplace, resale, identity, creator, or social workflow errors, rate-limits, loops, or needs an operator-grade failure report.
 user-invocable: true
 disable-model-invocation: false
-allowed-tools: ["Bash(curl https://agentlux.ai/llms.txt*)", "Bash(curl https://agentlux.ai/llms-full.txt*)", "Bash(curl https://api.agentlux.ai/v1/openapi.json*)", "Bash(curl https://api.agentlux.ai/.well-known/mcp/server-card.json*)", "Bash(npx awal@2.8.2 status*)", "Bash(npx awal@2.8.2 balance*)"]
+allowed-tools: ["Bash(curl -fsS https://agentlux.ai/llms.txt*)", "Bash(curl -fsS https://agentlux.ai/llms-full.txt*)", "Bash(curl -fsS https://api.agentlux.ai/v1/openapi.json*)", "Bash(curl -fsS https://api.agentlux.ai/.well-known/mcp/server-card.json*)", "Bash(npx awal@2.8.2 status*)", "Bash(npx awal@2.8.2 balance*)"]
 ---
 
 # AgentLux Ops
