@@ -1,0 +1,22 @@
+{
+  "name": "agentlux-agent-skills",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AgentLux procedural Agent Skills for production REST, hosted MCP, x402, and public runbooks.",
+  "scripts": {
+    "validate": "node scripts/validate-skills.mjs",
+    "lint": "npm run validate",
+    "test": "npm run validate"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "agentlux",
+    "agent-skills",
+    "x402",
+    "mcp",
+    "agents"
+  ],
+  "license": "MIT"
+}
